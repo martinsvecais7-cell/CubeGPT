@@ -1,3 +1,259 @@
-&#x20;\<!DOCTYPE html>
 
-\<html lang="en"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<title>CubeGPT - Geometry Dash AI\</title> \<style> \* { box-sizing: border-box; } body {   margin: 0;   font-family: Arial, sans-serif;   background: #090719;   color: white; } header {   padding: 20px;   background: #15102b;   border-bottom: 1px solid #49318c;   display: flex;   align-items: center;   gap: 12px; } .logo {   width: 42px;   height: 42px;   background: linear-gradient(135deg,#a855f7,#287cff);   border-radius: 10px;   display: grid;   place-items: center;   font-size: 25px; } h1 { margin: 0; font-size: 23px; } header p { margin: 4px 0 0; color: #b6a6e9; font-size: 12px; } main {   max-width: 800px;   margin: auto;   padding: 25px 16px; } .welcome {   text-align: center;   padding: 45px 10px 25px; } .welcome h2 { font-size: 30px; } .welcome span { color: #bd7cff; } .welcome p { color: #aaa1c5; } #chat {   min-height: 200px;   padding: 12px 0; } .message {   padding: 15px;   margin: 12px 0;   border-radius: 15px;   line-height: 1.5;   white-space: pre-wrap; } .bot { background: #1b1535; border: 1px solid #49318c; } .user { background: #38206a; margin-left: 12%; } .input-area {   display: flex;   gap: 8px;   background: #19132e;   padding: 10px;   border: 1px solid #6245a5;   border-radius: 15px;   position: sticky;   bottom: 10px; } input {   flex: 1;   min-width: 0;   background: transparent;   border: none;   color: white;   outline: none;   font-size: 16px;   padding: 10px; } button {   background: linear-gradient(135deg,#a855f7,#386bff);   color: white;   border: none;   padding: 12px 17px;   border-radius: 10px;   font-weight: bold; } .suggestions {   display: flex;   flex-wrap: wrap;   gap: 8px;   margin: 15px 0; } .suggestions button {   background: #21183d;   border: 1px solid #49318c;   font-size: 12px; } footer {   text-align: center;   color: #71678d;   padding: 25px;   font-size: 12px; } \</style> \</head> \<body> \<header>   \<div class="logo">👾\</div>   \<div>     \<h1>CubeGPT\</h1>     \<p>THE GEOMETRY DASH KNOWLEDGE AI\</p>   \</div> \</header> \<main>   \<section class="welcome">     \<h2>Welcome to \<span>CubeGPT\</span>!\</h2>     \<p>Your Geometry Dash facts and knowledge assistant.\</p>   \</section>   \<div id="chat">     \<div class="message bot">👾 Hey! I'm CubeGPT. Ask me anything about Geometry Dash!\</div>   \</div>   \<div class="suggestions">     \<button onclick="ask('Who created Geometry Dash?')">Who created GD?\</button>     \<button onclick="ask('What is an Extreme Demon?')">Extreme Demons\</button>     \<button onclick="ask('Tell me about Geometry Dash 2.2')">Update 2.2\</button>   \</div>   \<div class="input-area">     \<input id="question" placeholder="Ask CubeGPT anything..." onkeydown="if(event.key==='Enter')send()">     \<button onclick="send()">SEND\</button>   \</div> \</main> \<footer>CubeGPT • Independent Geometry Dash fan project\</footer> \<script> const facts = [   [/who created|creator|robtop/i, "Geometry Dash was created by Robert Topala, better known as RobTop. The game was first released in 2013."],   [/2\\.2|update 2/i, "Geometry Dash 2.2 launched in December 2023. It introduced features including Platformer mode, Swing and new editor tools."],   [/extreme demon/i, "Extreme Demon is the highest standard difficulty rating in Geometry Dash. These levels require very precise timing and practice."],   [/bloodbath/i, "Bloodbath is a famous Extreme Demon created by Riot and other contributors. It became one of Geometry Dash's most iconic difficult levels."],   [/stereo madness/i, "Stereo Madness is the first official level in Geometry Dash. It teaches players the basic jumping mechanics."],   [/secret coin/i, "Secret coins are hidden collectibles in Geometry Dash's official levels. Finding them can unlock rewards."],   [/platformer/i, "Platformer mode arrived in update 2.2. Unlike traditional levels, you can move freely in different directions."],   [/first level/i, "Stereo Madness is the first official Geometry Dash level."],   [/geometry dash|what is gd/i, "Geometry Dash is a rhythm-based platform game created by RobTop Games. Players control an icon through obstacle-filled levels."],   [/demon list/i, "The Demon List tracks some of the hardest Geometry Dash levels. Rankings can change, so check the current list for the latest positions."] ]; function reply(q) {   const match = facts.find(item => item[0].test(q));   if (match) return match[1];   return "I don't have a verified fact about that yet! Try asking about RobTop, Bloodbath, Extreme Demons, secret coins or update 2.2."; } function add(text,type) {   const div = document.createElement("div");   div.className = "message " + type;   div.textContent = text;   document.getElementById("chat").appendChild(div); } function send() {   const input = document.getElementById("question");   const q = input.value.trim();   if (!q) return;   add("You: " + q,"user");   input.value = "";   add("👾 CubeGPT: " + reply(q),"bot"); } function ask(q) {   document.getElementById("question").value = q;   send(); } \</script> \</body> \</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CubeGPT - Geometry Dash AI</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 20% 20%, #55218a 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 75%, #32106b 0%, transparent 45%),
+    linear-gradient(135deg, #09051b, #16082d, #080519);
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, #d9b8ff, transparent),
+    radial-gradient(2px 2px at 40% 80%, white, transparent),
+    radial-gradient(2px 2px at 90% 65%, #c18aff, transparent),
+    radial-gradient(1px 1px at 60% 50%, white, transparent);
+  background-size: 220px 220px;
+  animation: drift 35s linear infinite;
+  opacity: .7;
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-220px); }
+}
+
+header {
+  text-align: center;
+  padding: 38px 15px 15px;
+  position: relative;
+}
+
+.logo {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #e7caff;
+  text-shadow: 0 0 12px #ad5cff, 0 0 30px #8b35ff;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #9d50ff; }
+  to { text-shadow: 0 0 25px #c58aff, 0 0 45px #792bff; }
+}
+
+.subtitle {
+  color: #c7a9ec;
+  margin-top: 9px;
+  font-size: 14px;
+}
+
+.chat {
+  position: relative;
+  width: min(720px, 92%);
+  margin: 35px auto;
+  min-height: 430px;
+  padding: 22px;
+  border: 1px solid #9251d5;
+  border-radius: 20px;
+  background: rgba(20, 9, 42, .82);
+  box-shadow: 0 0 35px rgba(139, 54, 255, .25);
+  backdrop-filter: blur(12px);
+}
+
+.messages {
+  min-height: 320px;
+  max-height: 430px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 15px;
+}
+
+.message {
+  padding: 13px 16px;
+  border-radius: 14px;
+  max-width: 88%;
+  line-height: 1.5;
+  animation: appear .25s ease-out;
+  overflow-wrap: anywhere;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bot {
+  align-self: flex-start;
+  background: #281344;
+  border: 1px solid #7040a5;
+}
+
+.user {
+  align-self: flex-end;
+  background: linear-gradient(120deg, #7432bb, #a04de0);
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid #57317c;
+  padding-top: 17px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #7946aa;
+  border-radius: 12px;
+  outline: none;
+  background: #100820;
+  color: white;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: #d2a0ff;
+  box-shadow: 0 0 12px #853dca;
+}
+
+button {
+  padding: 0 21px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(135deg, #883be0, #bd62ff);
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px #a64dff;
+}
+
+footer {
+  text-align: center;
+  color: #a88ac8;
+  font-size: 12px;
+  padding: 10px 15px 30px;
+}
+
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<header>
+  <div class="logo">✦ CubeGPT</div>
+  <div class="subtitle">Your Geometry Dash galaxy assistant</div>
+</header>
+
+<main class="chat">
+  <div class="messages" id="messages">
+    <div class="message bot">
+      ✦ Welcome to CubeGPT! Ask me anything about Geometry Dash.
+    </div>
+  </div>
+
+  <form class="input-area" id="chatForm">
+    <input id="userInput" type="text"
+      placeholder="Ask me about Geometry Dash..."
+      autocomplete="off">
+    <button type="submit">Send ➤</button>
+  </form>
+</main>
+
+<footer>CubeGPT • Explore the Geometry Dash universe ✦</footer>
+
+<script>
+const form = document.getElementById("chatForm");
+const input = document.getElementById("userInput");
+const messages = document.getElementById("messages");
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  messages.appendChild(message);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function getReply(question) {
+  const q = question.toLowerCase();
+
+  if (q.includes("robtop")) {
+    return "RobTop is the creator of Geometry Dash. His real name is Robert Topala!";
+  }
+  if (q.includes("2.2") || q.includes("update")) {
+    return "Geometry Dash 2.2 launched in December 2023. It introduced features like platformer mode, swing, and new editor tools!";
+  }
+  if (q.includes("bloodbath")) {
+    return "Bloodbath is a legendary Extreme Demon created by Riot and decorated by multiple creators. It became one of Geometry Dash's most iconic levels!";
+  }
+  if (q.includes("demon list")) {
+    return "The Demon List tracks some of the hardest verified Geometry Dash levels in the community!";
+  }
+  if (q.includes("stereo madness")) {
+    return "Stereo Madness is the first official Geometry Dash level. It's a classic beginner level!";
+  }
+  if (q.includes("secret coin")) {
+    return "Secret coins are collectibles hidden in levels. Most official levels contain three!";
+  }
+  if (q.includes("platformer")) {
+    return "Platformer mode arrived in update 2.2. It lets you move freely instead of automatically scrolling!";
+  }
+  if (q.includes("first level")) {
+    return "The first official Geometry Dash level is Stereo Madness!";
+  }
+  if (q.includes("extreme demon")) {
+    return "Extreme Demons are among the hardest difficulty levels in Geometry Dash. They require incredible precision and practice!";
+  }
+  if (q.includes("geometry dash") || q.includes("gd")) {
+    return "Geometry Dash is a rhythm-based platform game created by RobTop. You control a cube and dodge obstacles in time with music!";
+  }
+  if (q.includes("hello") || q.includes("hi")) {
+    return "Hey there! Welcome to the CubeGPT galaxy. What Geometry Dash fact do you want to know?";
+  }
+
+  return "That's an interesting question! I know facts about RobTop, Geometry Dash 2.2, Bloodbath, demons, secret coins and more. Try asking me about one of those!";
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const question = input.value.trim();
+  if (!question) return;
+
+  addMessage(question, "user");
+  input.value = "";
+
+  setTimeout(function() {
+    addMessage(getReply(question), "bot");
+  }, 350);
+});
+</script>
+</body>
+</html>
