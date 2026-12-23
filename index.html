@@ -5,97 +5,114 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CubeGPT - Geometry Dash AI</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
+  background: #090515;
   color: white;
-  background:
-    radial-gradient(ellipse at 20% 20%, #55218a 0%, transparent 45%),
-    radial-gradient(ellipse at 80% 75%, #32106b 0%, transparent 45%),
-    linear-gradient(135deg, #09051b, #16082d, #080519);
+  font-family: Arial, sans-serif;
   overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #6521a544, transparent 35%),
+    radial-gradient(circle at 80% 70%, #9c27b044, transparent 35%),
+    radial-gradient(circle at 50% 100%, #42108055, transparent 40%);
+  z-index: -2;
 }
 
 .stars {
   position: fixed;
   inset: 0;
   pointer-events: none;
+  z-index: -1;
   background-image:
-    radial-gradient(2px 2px at 20% 30%, white, transparent),
-    radial-gradient(2px 2px at 70% 20%, #d9b8ff, transparent),
-    radial-gradient(2px 2px at 40% 80%, white, transparent),
-    radial-gradient(2px 2px at 90% 65%, #c18aff, transparent),
-    radial-gradient(1px 1px at 60% 50%, white, transparent);
-  background-size: 220px 220px;
-  animation: drift 35s linear infinite;
-  opacity: .7;
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 120px, #c99cff, transparent),
+    radial-gradient(1px 1px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 200px, #a45cff, transparent);
+  background-size: 350px 250px;
+  animation: starMove 35s linear infinite;
 }
 
-@keyframes drift {
+@keyframes starMove {
   from { transform: translateY(0); }
-  to { transform: translateY(-220px); }
+  to { transform: translateY(-250px); }
 }
 
 header {
   text-align: center;
-  padding: 38px 15px 15px;
-  position: relative;
+  padding: 25px 15px 15px;
 }
 
 .logo {
-  font-size: 42px;
+  font-size: 38px;
   font-weight: 900;
   letter-spacing: 2px;
-  color: #e7caff;
-  text-shadow: 0 0 12px #ad5cff, 0 0 30px #8b35ff;
-  animation: glow 3s ease-in-out infinite alternate;
-}
-
-@keyframes glow {
-  from { text-shadow: 0 0 10px #9d50ff; }
-  to { text-shadow: 0 0 25px #c58aff, 0 0 45px #792bff; }
+  color: #d6a5ff;
+  text-shadow: 0 0 12px #a335ff, 0 0 35px #7c21cc;
 }
 
 .subtitle {
-  color: #c7a9ec;
-  margin-top: 9px;
-  font-size: 14px;
+  color: #bda4d9;
+  font-size: 13px;
+  margin-top: 7px;
 }
 
-.chat {
-  position: relative;
-  width: min(720px, 92%);
-  margin: 35px auto;
-  min-height: 430px;
-  padding: 22px;
-  border: 1px solid #9251d5;
-  border-radius: 20px;
-  background: rgba(20, 9, 42, .82);
-  box-shadow: 0 0 35px rgba(139, 54, 255, .25);
-  backdrop-filter: blur(12px);
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  padding: 7px 13px;
+  border: 1px solid #7542a8;
+  border-radius: 30px;
+  background: #29133c99;
+  color: #d7b7ff;
+  font-size: 12px;
 }
 
-.messages {
-  min-height: 320px;
-  max-height: 430px;
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #66ffad;
+  border-radius: 50%;
+  box-shadow: 0 0 9px #66ffad;
+}
+
+#chat {
+  width: min(850px, 94%);
+  height: calc(100vh - 250px);
+  min-height: 300px;
+  margin: 15px auto;
+  padding: 18px;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-bottom: 15px;
+  border: 1px solid #653c91;
+  border-radius: 20px;
+  background: #10091dcc;
+  box-shadow: 0 0 30px #7022aa22;
+  scroll-behavior: smooth;
 }
 
 .message {
+  max-width: 85%;
+  margin: 13px 0;
   padding: 13px 16px;
-  border-radius: 14px;
-  max-width: 88%;
-  line-height: 1.5;
-  animation: appear .25s ease-out;
+  border-radius: 15px;
+  line-height: 1.55;
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
+  animation: appear .3s ease;
 }
 
 @keyframes appear {
@@ -103,157 +120,337 @@ header {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.bot {
-  align-self: flex-start;
-  background: #281344;
-  border: 1px solid #7040a5;
+.user {
+  margin-left: auto;
+  background: linear-gradient(135deg, #7133a8, #a044d1);
+  border: 1px solid #c27aff;
 }
 
-.user {
-  align-self: flex-end;
-  background: linear-gradient(120deg, #7432bb, #a04de0);
+.bot {
+  margin-right: auto;
+  background: #251438;
+  border: 1px solid #71419c;
+}
+
+.bot-name {
+  color: #d6a5ff;
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.sources {
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px solid #704a8d;
+  font-size: 12px;
+}
+
+.sources a {
+  display: block;
+  color: #d8aaff;
+  margin-top: 6px;
+  text-decoration: none;
+}
+
+.sources a:hover {
+  text-decoration: underline;
+}
+
+.thinking {
+  display: flex;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.thinking span {
+  width: 8px;
+  height: 8px;
+  background: #d29aff;
+  border-radius: 50%;
+  animation: bounce 1s infinite;
+}
+
+.thinking span:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.thinking span:nth-child(3) {
+  animation-delay: .3s;
+}
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .5; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
+
+footer {
+  width: min(850px, 94%);
+  margin: 12px auto 22px;
 }
 
 .input-area {
   display: flex;
   gap: 10px;
-  border-top: 1px solid #57317c;
-  padding-top: 17px;
+  padding: 9px;
+  border: 1px solid #8b4bc2;
+  border-radius: 17px;
+  background: #170d25;
+  box-shadow: 0 0 20px #8c32cc22;
 }
 
-input {
+#question {
   flex: 1;
   min-width: 0;
-  padding: 15px;
-  border: 1px solid #7946aa;
-  border-radius: 12px;
+  border: none;
   outline: none;
-  background: #100820;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  padding: 10px;
+}
+
+#question::placeholder {
+  color: #9d83b3;
+}
+
+#send {
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #9139d4, #bd65ff);
   color: white;
   font-size: 15px;
-}
-
-input:focus {
-  border-color: #d2a0ff;
-  box-shadow: 0 0 12px #853dca;
-}
-
-button {
-  padding: 0 21px;
-  border: 0;
-  border-radius: 12px;
-  color: white;
   font-weight: bold;
-  background: linear-gradient(135deg, #883be0, #bd62ff);
+  padding: 0 20px;
   cursor: pointer;
   transition: .2s;
 }
 
-button:hover {
+#send:hover {
   transform: scale(1.06);
-  box-shadow: 0 0 20px #a64dff;
+  box-shadow: 0 0 18px #b34cff;
 }
 
-footer {
+#send:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.hint {
   text-align: center;
-  color: #a88ac8;
-  font-size: 12px;
-  padding: 10px 15px 30px;
+  color: #8e78a4;
+  font-size: 11px;
+  margin-top: 10px;
 }
 
+@media(max-width: 600px) {
+  .logo { font-size: 31px; }
+  #chat { height: calc(100vh - 230px); padding: 12px; }
+  .message { max-width: 94%; }
+  #send { padding: 0 14px; }
+}
 </style>
 </head>
+
 <body>
+
 <div class="stars"></div>
 
 <header>
   <div class="logo">✦ CubeGPT</div>
-  <div class="subtitle">Your Geometry Dash galaxy assistant</div>
+  <div class="subtitle">Your Geometry Dash knowledge companion</div>
+  <div class="status">
+    <span class="status-dot"></span>
+    CubeGPT online
+  </div>
 </header>
 
-<main class="chat">
-  <div class="messages" id="messages">
-    <div class="message bot">
-      ✦ Welcome to CubeGPT! Ask me anything about Geometry Dash.
-    </div>
-  </div>
+<main id="chat" aria-live="polite">
+  <div class="message bot">
+    <div class="bot-name">✦ CubeGPT</div>
+    HEY! Welcome to CubeGPT! 💜
 
-  <form class="input-area" id="chatForm">
-    <input id="userInput" type="text"
-      placeholder="Ask me about Geometry Dash..."
-      autocomplete="off">
-    <button type="submit">Send ➤</button>
-  </form>
+    Ask me about Geometry Dash, demons, levels and more!
+
+    What are we talking about today?
+  </div>
 </main>
 
-<footer>CubeGPT • Explore the Geometry Dash universe ✦</footer>
+<footer>
+  <div class="input-area">
+    <input
+      id="question"
+      type="text"
+      placeholder="Ask CubeGPT anything..."
+      autocomplete="off"
+    >
+    <button id="send" type="button">➤ Send</button>
+  </div>
+  <div class="hint">ENTER TO SEND · POWERED BY CUBE GPT</div>
+</footer>
 
 <script>
-const form = document.getElementById("chatForm");
-const input = document.getElementById("userInput");
-const messages = document.getElementById("messages");
+const API_URL =
+  "https://cubegpt-api.martinsvecais7.workers.dev/";
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("question");
+const send = document.getElementById("send");
+
+let busy = false;
 
 function addMessage(text, type) {
   const message = document.createElement("div");
   message.className = "message " + type;
-  message.textContent = text;
-  messages.appendChild(message);
-  messages.scrollTop = messages.scrollHeight;
+
+  if (type === "bot") {
+    const name = document.createElement("div");
+    name.className = "bot-name";
+    name.textContent = "✦ CubeGPT";
+    message.appendChild(name);
+  }
+
+  const content = document.createElement("div");
+  content.textContent = text;
+  message.appendChild(content);
+
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+
+  return { message, content };
 }
 
-function getReply(question) {
-  const q = question.toLowerCase();
+function showThinking() {
+  const message = document.createElement("div");
+  message.className = "message bot";
 
-  if (q.includes("robtop")) {
-    return "RobTop is the creator of Geometry Dash. His real name is Robert Topala!";
-  }
-  if (q.includes("2.2") || q.includes("update")) {
-    return "Geometry Dash 2.2 launched in December 2023. It introduced features like platformer mode, swing, and new editor tools!";
-  }
-  if (q.includes("bloodbath")) {
-    return "Bloodbath is a legendary Extreme Demon created by Riot and decorated by multiple creators. It became one of Geometry Dash's most iconic levels!";
-  }
-  if (q.includes("demon list")) {
-    return "The Demon List tracks some of the hardest verified Geometry Dash levels in the community!";
-  }
-  if (q.includes("stereo madness")) {
-    return "Stereo Madness is the first official Geometry Dash level. It's a classic beginner level!";
-  }
-  if (q.includes("secret coin")) {
-    return "Secret coins are collectibles hidden in levels. Most official levels contain three!";
-  }
-  if (q.includes("platformer")) {
-    return "Platformer mode arrived in update 2.2. It lets you move freely instead of automatically scrolling!";
-  }
-  if (q.includes("first level")) {
-    return "The first official Geometry Dash level is Stereo Madness!";
-  }
-  if (q.includes("extreme demon")) {
-    return "Extreme Demons are among the hardest difficulty levels in Geometry Dash. They require incredible precision and practice!";
-  }
-  if (q.includes("geometry dash") || q.includes("gd")) {
-    return "Geometry Dash is a rhythm-based platform game created by RobTop. You control a cube and dodge obstacles in time with music!";
-  }
-  if (q.includes("hello") || q.includes("hi")) {
-    return "Hey there! Welcome to the CubeGPT galaxy. What Geometry Dash fact do you want to know?";
+  const name = document.createElement("div");
+  name.className = "bot-name";
+  name.textContent = "✦ CubeGPT";
+
+  const dots = document.createElement("div");
+  dots.className = "thinking";
+
+  for (let i = 0; i < 3; i++) {
+    const dot = document.createElement("span");
+    dots.appendChild(dot);
   }
 
-  return "That's an interesting question! I know facts about RobTop, Geometry Dash 2.2, Bloodbath, demons, secret coins and more. Try asking me about one of those!";
+  message.appendChild(name);
+  message.appendChild(dots);
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+
+  return message;
 }
 
-form.addEventListener("submit", function(event) {
-  event.preventDefault();
+async function typeAnswer(element, text) {
+  const words = String(text).split(/(\s+)/);
+  element.textContent = "";
 
+  for (const word of words) {
+    element.textContent += word;
+    chat.scrollTop = chat.scrollHeight;
+    await new Promise(resolve => setTimeout(resolve, 18));
+  }
+}
+
+function addSources(message, sources) {
+  if (!Array.isArray(sources) || sources.length === 0) return;
+
+  const box = document.createElement("div");
+  box.className = "sources";
+
+  const heading = document.createElement("strong");
+  heading.textContent = "Sources:";
+  box.appendChild(heading);
+
+  sources.forEach(source => {
+    try {
+      const linkURL = new URL(source.url);
+
+      if (!["https:", "http:"].includes(linkURL.protocol)) return;
+
+      const link = document.createElement("a");
+      link.href = linkURL.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "↗ " + String(source.name || "Source");
+
+      box.appendChild(link);
+    } catch (error) {
+      // Ignore invalid source links.
+    }
+  });
+
+  message.appendChild(box);
+}
+
+async function askCubeGPT() {
   const question = input.value.trim();
-  if (!question) return;
+
+  if (!question || busy) return;
+
+  busy = true;
+  send.disabled = true;
 
   addMessage(question, "user");
   input.value = "";
 
-  setTimeout(function() {
-    addMessage(getReply(question), "bot");
-  }, 350);
+  const thinking = showThinking();
+
+  try {
+    const response = await fetch(
+      API_URL + "?q=" + encodeURIComponent(question)
+    );
+
+    const data = await response.json();
+
+    thinking.remove();
+
+    if (!response.ok || data.error) {
+      const result = addMessage(
+        data.error || "Sorry, something went wrong. Try again!",
+        "bot"
+      );
+
+      if (data.sources) {
+        addSources(result.message, data.sources);
+      }
+    } else {
+      const result = addMessage("", "bot");
+
+      await typeAnswer(
+        result.content,
+        data.answer || "I couldn't find an answer."
+      );
+
+      addSources(result.message, data.sources);
+    }
+
+  } catch (error) {
+    thinking.remove();
+
+    addMessage(
+      "I couldn't connect to CubeGPT's server. Please try again!",
+      "bot"
+    );
+  }
+
+  busy = false;
+  send.disabled = false;
+  input.focus();
+}
+
+send.addEventListener("click", askCubeGPT);
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    askCubeGPT();
+  }
 });
 </script>
+
 </body>
 </html>
